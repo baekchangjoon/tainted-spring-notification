@@ -1,0 +1,167 @@
+{
+  "sutId" : "notification",
+  "commitSha" : "unknown",
+  "endpoints" : [ {
+    "id" : "get-internal-notifications-userid",
+    "httpMethod" : "GET",
+    "path" : "/internal/notifications/{userId}",
+    "handlerClass" : "com.tainted.notification.web.InternalNotificationController",
+    "handlerMethod" : "getNotifications",
+    "params" : [ {
+      "name" : "userId",
+      "javaType" : "java.lang.String",
+      "kind" : "PATH"
+    } ],
+    "authRequired" : false
+  } ],
+  "paths" : [ {
+    "id" : "get-internal-notifications-userid-s200-1",
+    "endpointId" : "get-internal-notifications-userid",
+    "sampleInput" : {
+      "userId" : "probe-userId-95477"
+    },
+    "expectedStatus" : 200,
+    "sampleResponse" : [ ],
+    "capturedSqlIds" : [ "sql-get-internal-notifications-userid-s200-1-1" ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ {
+      "classFqn" : "com.tainted.notification.service.NotificationService",
+      "method" : "findByUserId",
+      "line" : 89,
+      "branchIndex" : 0
+    }, {
+      "classFqn" : "com.tainted.notification.service.NotificationService",
+      "method" : "findByUserId",
+      "line" : 89,
+      "branchIndex" : 1
+    } ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  }, {
+    "id" : "get-internal-notifications-userid-s404-1",
+    "endpointId" : "get-internal-notifications-userid",
+    "sampleInput" : {
+      "userId" : ""
+    },
+    "expectedStatus" : 404,
+    "sampleResponse" : {
+      "type" : "about:blank",
+      "title" : "Not Found",
+      "status" : 404,
+      "detail" : "No static resource internal/notifications.",
+      "instance" : "/internal/notifications/",
+      "properties" : null
+    },
+    "capturedSqlIds" : [ ],
+    "capturedHttpCallIds" : [ ],
+    "branchesTaken" : [ ],
+    "discoveredBy" : "heuristic",
+    "constraints" : [ ],
+    "validationWarnings" : [ ],
+    "requiredSeedIds" : [ ],
+    "capturedEventEmitIds" : [ ]
+  } ],
+  "sql" : [ {
+    "id" : "sql-kafka-comment-created-x1-1",
+    "pathId" : "kafka-comment-created-x1",
+    "sqlKind" : "SADD",
+    "normalizedSql" : "SADD notif:dedup ?",
+    "tableName" : "",
+    "bindings" : [ ]
+  }, {
+    "id" : "sql-kafka-comment-created-x1-2",
+    "pathId" : "kafka-comment-created-x1",
+    "sqlKind" : "LPUSH",
+    "normalizedSql" : "LPUSH notif:sample-postAuthorUserId ?",
+    "tableName" : "",
+    "bindings" : [ ]
+  }, {
+    "id" : "sql-kafka-graph-updated-x1-1",
+    "pathId" : "kafka-graph-updated-x1",
+    "sqlKind" : "SADD",
+    "normalizedSql" : "SADD notif:dedup ?",
+    "tableName" : "",
+    "bindings" : [ ]
+  }, {
+    "id" : "sql-kafka-graph-updated-x1-2",
+    "pathId" : "kafka-graph-updated-x1",
+    "sqlKind" : "LPUSH",
+    "normalizedSql" : "LPUSH notif:sample-userId ?",
+    "tableName" : "",
+    "bindings" : [ ]
+  }, {
+    "id" : "sql-get-internal-notifications-userid-s200-1-1",
+    "pathId" : "get-internal-notifications-userid-s200-1",
+    "sqlKind" : "LRANGE",
+    "normalizedSql" : "LRANGE notif:probe-userId-95477 0 -1",
+    "tableName" : "",
+    "bindings" : [ ]
+  } ],
+  "tables" : [ ],
+  "mappers" : [ ],
+  "httpCalls" : [ ],
+  "wsEndpoints" : [ ],
+  "wsExchanges" : [ ],
+  "kafkaConsumers" : [ {
+    "id" : "kafka-comment-created",
+    "topic" : "comment.created",
+    "groupId" : "${spring.kafka.consumer.group-id}",
+    "handlerClass" : "com.tainted.notification.kafka.NotificationKafkaConsumer",
+    "handlerMethod" : "onCommentCreated",
+    "payloadType" : "com.tainted.notification.event.CommentCreatedEvent"
+  }, {
+    "id" : "kafka-graph-updated",
+    "topic" : "graph.updated",
+    "groupId" : "${spring.kafka.consumer.group-id}",
+    "handlerClass" : "com.tainted.notification.kafka.NotificationKafkaConsumer",
+    "handlerMethod" : "onGraphUpdated",
+    "payloadType" : "com.tainted.notification.event.GraphUpdatedEvent"
+  } ],
+  "kafkaExchanges" : [ {
+    "id" : "kafka-comment-created-x1",
+    "kafkaConsumerId" : "kafka-comment-created",
+    "topic" : "comment.created",
+    "payload" : {
+      "eventId" : "sample-eventId",
+      "postId" : "sample-postId",
+      "commentId" : "sample-commentId",
+      "postAuthorUserId" : "sample-postAuthorUserId",
+      "role" : "sample-role",
+      "occurredAt" : "sample-occurredAt"
+    },
+    "capturedSqlIds" : [ "sql-kafka-comment-created-x1-1", "sql-kafka-comment-created-x1-2" ],
+    "variant" : false
+  }, {
+    "id" : "kafka-comment-created-missing",
+    "kafkaConsumerId" : "kafka-comment-created",
+    "topic" : "comment.created",
+    "payload" : { },
+    "capturedSqlIds" : [ ],
+    "variant" : true
+  }, {
+    "id" : "kafka-graph-updated-x1",
+    "kafkaConsumerId" : "kafka-graph-updated",
+    "topic" : "graph.updated",
+    "payload" : {
+      "eventId" : "sample-eventId",
+      "userId" : "sample-userId",
+      "diaryId" : "sample-diaryId",
+      "nodeCount" : 1,
+      "occurredAt" : "sample-occurredAt"
+    },
+    "capturedSqlIds" : [ "sql-kafka-graph-updated-x1-1", "sql-kafka-graph-updated-x1-2" ],
+    "variant" : false
+  }, {
+    "id" : "kafka-graph-updated-missing",
+    "kafkaConsumerId" : "kafka-graph-updated",
+    "topic" : "graph.updated",
+    "payload" : { },
+    "capturedSqlIds" : [ ],
+    "variant" : true
+  } ],
+  "seeds" : [ ],
+  "capturedEventEmits" : [ ]
+}

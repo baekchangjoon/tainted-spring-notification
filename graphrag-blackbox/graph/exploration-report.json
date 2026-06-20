@@ -1,0 +1,15 @@
+{
+  "endpoints" : [ {
+    "endpointId" : "get-internal-notifications-userid",
+    "totalBranches" : 0,
+    "coveredBranches" : 0,
+    "missedBranches" : [ ],
+    "pathsByEngine" : {
+      "heuristic" : 2
+    },
+    "solverRelevantMissed" : 0
+  } ],
+  "coveredAppBranches" : 10,
+  "totalAppBranches" : 20,
+  "coveredAppClasses" : [ "com.tainted.notification.kafka.NotificationKafkaConsumer", "com.tainted.notification.service.NotificationService" ]
+}
